@@ -1,0 +1,39 @@
+// build.gradle (Gradle 7/8)
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.22'
+}
+
+defaultTasks 'clean', 'test', 'aggregate'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+testImplementation "net.serenity-bdd:serenity-cucumber:4.2.22"
+testImplementation "net.serenity-bdd:serenity-screenplay-rest:4.2.22"
+testImplementation "net.serenity-bdd:serenity-rest-assured:4.2.22"
+testImplementation "org.awaitility:awaitility:4.2.0"         // ← NUEVO
+testRuntimeOnly "org.slf4j:slf4j-simple:2.0.13"              // ← opcional (silencia warning SLF4J)
+testImplementation "org.assertj:assertj-core:3.24.2"
+testImplementation "junit:junit:4.13.2"
+
+
+}
+
+tasks.withType(Test).configureEach {
+    systemProperty "file.encoding", "UTF-8"
+    finalizedBy "aggregate"    // genera el reporte de Serenity siempre
+    testLogging {
+        exceptionFormat "full"
+        showStackTraces true
+        showCauses true
+        showStandardStreams true
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
